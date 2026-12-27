@@ -47,7 +47,7 @@ jobs:
 
 ## 📘 How to Run Locally
 ```bash
-git clone https://github.com/rishirajbansal/DevSecOps-Hardening-Poc.git
+git clone https://github.com/ThoughtExecution/devsecops-pipeline-hardening.git
 cd DevSecOps-Hardening-Poc
 docker build -t devsecops-app .
 docker run -p 3000:3000 devsecops-app
