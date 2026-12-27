@@ -1,0 +1,27 @@
+name: DevSecOps Security CI
+
+on: [push, pull_request]
+
+jobs:
+  security-scan:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v3
+
+      - name: Run Gitleaks
+        uses: zricethezav/gitleaks-action@v2
+
+      - name: Run Trivy on Dockerfile
+        uses: aquasecurity/trivy-action@master
+        with:
+          image-ref: 'docker.io/library/node:18'
+
+      - name: Run tfsec (Terraform Security)
+        uses: tfsec/tfsec-action@master
+
+      - name: Run Checkov
+        uses: bridgecrewio/checkov-action@master
+
+      - name: Run Semgrep
+        uses: returntocorp/semgrep-action@v1
